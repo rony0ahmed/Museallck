@@ -1,0 +1,14 @@
+Google Sheet License Setup (matching this Android project)
+1) Create/open a Google Spreadsheet and name the worksheet tab exactly: Licenses
+2) In Extensions > Apps Script, paste the included Code.gs code.
+3) Run setupLicenseSheet() once and authorize it.
+4) Deploy > New deployment > Web app; Execute as Me; access Anyone; Deploy.
+5) Copy the Web App URL ending /exec.
+6) In app/src/main/java/com/example/license/RemoteLicenseConfig.kt replace
+   PASTE_YOUR_DEPLOYMENT_URL_HERE with your actual URL.
+7) Build and install a fresh APK. GitHub source changes alone do not update installed APKs.
+Sheet columns: Device ID | Status | Expiry Date | User / Note | Added At
+Status must be ACTIVE or BLOCKED. Expiry date may be blank or yyyy-mm-dd.
+Note: Update/force-update check still uses the old GitHub Update.json endpoint.
+Do not delete the old GitHub repo until you test license activation and update behavior
+with the newly built APK.
